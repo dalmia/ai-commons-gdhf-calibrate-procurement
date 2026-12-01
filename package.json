@@ -1,0 +1,12 @@
+{
+  "name": "ai-commons-gdhf-calibrate-procurement",
+  "private": true,
+  "description": "Fonts embedded into the deck",
+  "dependencies": {
+    "@fontsource/geist": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/noto-sans-devanagari": "^5.3.0",
+    "@fontsource/noto-sans-kannada": "^5.3.0"
+  }
+}
