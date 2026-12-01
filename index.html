@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Kannada:wght@400;500&display=block" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#111;overflow:hidden;}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;}
 section{position:absolute;inset:0;display:none;overflow:hidden;background:#F6F6F6;}
 section.on{display:block;}
 .f{opacity:0;transition:opacity .25s;}
@@ -24,7 +24,7 @@ section{position:relative;display:block!important;width:1920px;height:1080px;pag
 <section data-notes="Procurement: how a government can choose health AI on evidence, and what we are building to help.">
 <div style="position:absolute;inset:0;box-sizing:border-box;padding:76px 110px 70px;display:flex;flex-direction:column;gap:26px;background:#F6F6F6;font-family:Manrope,Arial,sans-serif;color:#000000;"><img src="assets/aic_logo.png" alt="AI Commons for Global Health" style="position:absolute;top:48px;right:70px;height:88px;"><div style="flex:1;display:flex;align-items:center;gap:80px;padding-top:40px;"><div style="width:560px;height:430px;background:#FCDC4D;border-radius:28px;display:flex;align-items:center;justify-content:center;flex:none;"><img src="assets/aic_procurement.png" alt="AI Commons Procurement" style="width:440px;"></div>
 <div style="display:flex;flex-direction:column;gap:26px;"><div style="font:800 150px/1 Manrope,Arial,sans-serif;letter-spacing:-4px;">Procurement</div><div style="font:500 40px/1.3 Manrope,Arial,sans-serif;color:#4D5B5E;">Choosing health AI on evidence, not networks</div><div style="width:170px;height:10px;background:#FCDC4D;border-radius:5px;"></div>
-<div style="font:600 30px/1.3 Manrope,Arial,sans-serif;">Aman Dalmia · ARTPARK (IISc) &amp; The Agency Fund</div></div></div></div>
+<div style="font:600 30px/1.3 Manrope,Arial,sans-serif;">Aman Dalmia · AI Lead, The Agency Fund</div></div></div></div>
 <div class="num">1</div>
 </section>
 
@@ -424,7 +424,7 @@ section{position:relative;display:block!important;width:1920px;height:1080px;pag
 <!-- ============ Slide 22: Thank you ============ -->
 <section data-notes="Thank you; scan the QR to try Calibrate.">
 <div style="position:absolute;inset:0;box-sizing:border-box;padding:76px 110px 70px;display:flex;flex-direction:column;gap:0px;background:#F6F6F6;font-family:Manrope,Arial,sans-serif;color:#000000;"><img src="assets/aic_logo.png" alt="AI Commons for Global Health" style="position:absolute;top:48px;right:70px;height:88px;"><div style="flex:1;display:flex;align-items:center;gap:80px;padding:0 40px 20px;"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px;"><div style="font:800 150px/1 Manrope,Arial,sans-serif;letter-spacing:-4px;">Thank you</div><div style="width:220px;height:14px;background:#FCDC4D;border-radius:7px;"></div>
-<div style="font:500 36px/1.4 Manrope,Arial,sans-serif;color:#4D5B5E;">Aman Dalmia · ARTPARK</div></div>
+<div style="font:500 36px/1.4 Manrope,Arial,sans-serif;color:#4D5B5E;">Aman Dalmia · AI Lead, The Agency Fund</div></div>
 <div style="display:flex;flex-direction:column;align-items:center;gap:26px;background:#fff;border-radius:28px;padding:44px 44px 34px;box-shadow:12px 14px 0 #FCDC4D;"><img src="assets/qr_calibrate.png" alt="QR code for calibrate.artpark.ai" style="width:460px;height:460px;image-rendering:pixelated;display:block;"><div style="font:800 38px/1 Manrope,Arial,sans-serif;">calibrate.artpark.ai</div></div></div></div>
 <div class="num">22</div>
 </section>
@@ -434,7 +434,7 @@ section{position:relative;display:block!important;width:1920px;height:1080px;pag
 <script>
 (function(){
 var S=[].slice.call(document.querySelectorAll('section')),i=0,st=document.getElementById('stage'),nt=document.getElementById('notes');
-function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')';}
+function fit(){var W=document.documentElement.clientWidth||innerWidth,H=document.documentElement.clientHeight||innerHeight,k=Math.min(W/1920,H/1080);st.style.transform='translate('+((W-1920*k)/2)+'px,'+((H-1080*k)/2)+'px) scale('+k+')';}
 function frags(s){return [].slice.call(s.querySelectorAll('.f'));}
 function show(n,end){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i);});
  frags(S[i]).forEach(function(e){e.classList.toggle('v',!!end);});nt.textContent=S[i].getAttribute('data-notes')||'';
